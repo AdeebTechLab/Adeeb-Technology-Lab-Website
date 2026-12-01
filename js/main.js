@@ -70,7 +70,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Close the slide-in menu if the window grows to desktop width
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', e => {
+        if (e.matches) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
     // ========== ACTIVE NAV LINK ==========
+    // Sections without their own menu item highlight the closest related one.
+    const NAV_ALIASES = {
+        'downloads': 'mobile-apps',      // Apps
+        'free-services': 'mobile-apps',  // Apps (public store profiles)
+        'logo': 'profile'                // About (company history)
+    };
+
     function updateActiveNavLink() {
         const sections = document.querySelectorAll('section[id]');
         const scrollPos = window.scrollY + 120;
@@ -81,9 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = section.getAttribute('id');
 
             if (scrollPos >= top && scrollPos < top + height) {
+                const navId = NAV_ALIASES[id] || id;
+                const activeLink = document.querySelector(`.nav-link[href="#${navId}"]`);
+                if (!activeLink) return;
                 document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
-                if (activeLink) activeLink.classList.add('active');
+                activeLink.classList.add('active');
             }
         });
     }
@@ -91,8 +109,66 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== CONTACT FORM ==========
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
+        // Validation rules: returns an error message, or '' when the value is valid
+        const NAME_RE = /^[\p{L}][\p{L} .'-]*$/u;
+        const PK_MOBILE_RE = /^(?:\+?92|0)3\d{9}$/;   // 03XXXXXXXXX, +923XXXXXXXXX, 923XXXXXXXXX
+        const INTL_RE = /^\+\d{8,15}$/;                // other countries, e.g. +971501234567
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        const validators = {
+            name: (v) => {
+                if (!v) return 'Please enter your full name.';
+                if (v.length < 3) return 'Name must be at least 3 characters.';
+                if (!NAME_RE.test(v)) return 'Name can only contain letters and spaces.';
+                return '';
+            },
+            phone: (v) => {
+                const digits = v.replace(/[\s()-]/g, '');
+                if (!v) return 'Please enter your phone number.';
+                if (!PK_MOBILE_RE.test(digits) && !INTL_RE.test(digits)) {
+                    return 'Enter a valid number, e.g. 0300 1234567 or +92 300 1234567.';
+                }
+                return '';
+            },
+            email: (v) => {
+                if (!v) return 'Please enter your email address.';
+                if (!EMAIL_RE.test(v)) return 'Enter a valid email, e.g. name@example.com.';
+                return '';
+            }
+        };
+
+        const showError = (field, msg) => {
+            const input = contactForm.querySelector('#' + field);
+            const out = contactForm.querySelector('#' + field + '-error');
+            if (!input || !out) return;
+            out.textContent = msg;
+            input.classList.toggle('invalid', !!msg);
+            input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        };
+
+        const validateField = (field) => {
+            const input = contactForm.querySelector('#' + field);
+            const msg = validators[field](input.value.trim());
+            showError(field, msg);
+            return !msg;
+        };
+
+        Object.keys(validators).forEach(field => {
+            const input = contactForm.querySelector('#' + field);
+            if (!input) return;
+            input.addEventListener('blur', () => { if (input.value.trim()) validateField(field); });
+            input.addEventListener('input', () => { if (input.classList.contains('invalid')) validateField(field); });
+        });
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            const invalid = Object.keys(validators).filter(field => !validateField(field));
+            if (invalid.length) {
+                contactForm.querySelector('#' + invalid[0]).focus();
+                return;
+            }
+
             const fullName = contactForm.querySelector('#name')?.value.trim() || '';
             const phone = contactForm.querySelector('#phone')?.value.trim() || '';
             const email = contactForm.querySelector('#email')?.value.trim() || '';
