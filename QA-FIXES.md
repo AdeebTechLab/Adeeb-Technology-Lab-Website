@@ -1,9 +1,12 @@
 # QA fixes – Website Issues Final Report
 
-All issues from the testing report are fixed except the **Meet Our Team** section, which was left
-untouched as requested (its HTML, styles, spacing and Google Sheet loading are unchanged).
+All issues from the testing report are fixed except the content items of the **Meet Our Team**
+section, which come from the team Google Sheet (see "Needs your action"). The team card design was
+later updated on request.
 
-CSS changes are in one block at the end of `css/style.css`, headed `QA FIXES`.
+These fixes were first added as a `QA FIXES` block at the end of `css/style.css`. The stylesheet has
+since been rewritten for the new theme (navy + orange, Montserrat, matching the Adeeb Tech Lab video
+editing portfolio), and every layout fix below is kept in the section it belongs to.
 
 ## What changed
 
@@ -26,15 +29,43 @@ CSS changes are in one block at the end of `css/style.css`, headed `QA FIXES`.
 
 **Free Services**
 - The badge now reads "Free Services", matching the heading.
-- Broken Photoshop, AutoCAD and Books images replaced with icons. The other 3 images now fall
-  back to an icon if they ever fail to load.
+- Every card now has its own full-colour image, all the same size on a matching tile. The images
+  are saved in `assets/free-services/`, so they no longer depend on other websites and can't break:
+  - Photoshop, AutoCAD, Arduino and Microsoft Office use each product's own logo (from Wikimedia
+    Commons, cropped to the icon only).
+  - Software (laptop) and Books use Microsoft's Fluent Emoji 3D images (MIT licence).
 - "AutoCad" changed to "AutoCAD".
 
 **Course Videos**
 - Title fixes: Illustrator, Photoshop, PowerPoint, YouTube, "for Beginners", consistent "Course".
 - Removed the identical 4.7 star rating shown on every course.
-- Meta text reads "7 Lessons · 30+ Students".
 - The last row is centred.
+- New card design:
+  - The thumbnail has a "FREE" badge and a YouTube-style lesson count.
+  - The play button only shows on hover, so the logos in the pictures stay visible. On phones it
+    stays visible but smaller.
+  - Each card shows a category label (App Development, Graphic Design, MS Office…) and the students
+    and level under the title.
+  - The footer shows the instructor and an arrow badge.
+
+**Card design (all sections)**
+- Every content card uses one design, taken from `team-cards-redesign.html`. That covers Services,
+  Free Services, Course Videos, Downloads info, Public Profiles, Projects, Company History, Team,
+  Testimonials and Contact:
+  - 12px corners.
+  - A short orange line on top that grows across the card on hover.
+  - On hover the card lifts, gets an orange border and a soft orange glow.
+  - A soft glow sits behind each card's photo or icon.
+  - Photos, logos and icons have a gradient orange ring.
+  - Labels (role, category, date) are small outlined chips.
+  - Icon buttons are rounded squares.
+- The contact form and the store badges only take the new corners.
+
+**Meet Our Team**
+- The cards follow the reference design exactly, 5 per row on desktop and 2 per row on phones.
+- A LinkedIn button appears automatically if a "LinkedIn" column is added to the team Google Sheet.
+- Names and links from the Google Sheet are escaped before going into the page, and GitHub/LinkedIn
+  links only show if they are web addresses.
 
 **Mobile Apps**
 - Removed the splash-screen-only screenshot, gave each screenshot a description, and made the loop seamless.
@@ -43,13 +74,24 @@ CSS changes are in one block at the end of `css/style.css`, headed `QA FIXES`.
 - The four store cards are equal size in a 2 × 2 grid.
 
 **Public Profiles**
-- "Open Site" buttons line up at the bottom of each card.
+- The buttons line up at the bottom of each card.
+- The generic "Open Site" buttons here and in Free Services now say where they go ("View Apps",
+  "Browse Photoshop Files" and so on), and they share one style: a soft orange button with a round
+  arrow badge that fills solid orange on hover.
 
 **Projects**
 - Renamed to "Department of Information Security" and "GCT BWP Women".
 - The last row is centred, and titles line up across cards.
 - Unavailable platforms (✘) are no longer clickable links.
 - Fixed a missing closing `</div>` in the HTML.
+
+**Our Portfolios (new section)**
+- New section after Projects Made, with one card for each portfolio website: Video Editing, Web
+  Development and App Development.
+- Each card has a browser-style preview of the site, a short description, tags and a
+  "Visit Portfolio" button. On hover the preview slowly scrolls down the site.
+- The preview images are screenshots saved in `assets/portfolios/`. Retake them if the sites change a lot.
+- The "Projects" menu item is highlighted while this section is on screen.
 
 **About**
 - Grammar and tone rewrite: "Hello, I am Salman Adeeb!", "eight", "include", "BWP".
@@ -64,6 +106,11 @@ CSS changes are in one block at the end of `css/style.css`, headed `QA FIXES`.
 - "Computer Course" in the description changed to "Adeeb Technology Lab".
 - Reviewers are labelled "Student".
 - Stock photos replaced with initials.
+- Tooba and Arham now show their real photos (from the old team photos, `assets/team/toba.jpg` and
+  `assets/team/arham.jpg`).
+- The other six students have illustrated avatars in `assets/testimonials/`, made with DiceBear's
+  "Avataaars" style (free for personal and commercial use). They have South Asian skin tones, and
+  Hadiaa and Sana Khan wear a hijab. They are drawings, not photos of real people.
 
 **Contact**
 - Required fields are marked with *, and Message is marked optional.
@@ -98,10 +145,12 @@ CSS changes are in one block at the end of `css/style.css`, headed `QA FIXES`.
    images load from third parties. Please read them before publishing. They are not legal advice.
 3. **Optional content.**
    - Real course ratings can be added back per course if you have them.
-   - Real student photos can replace the initials in Testimonials, with the students' permission.
-   - Proper Photoshop, AutoCAD and Books logos can replace the icons. Put the image files in
-     `assets/` and swap the `<i>` back to an `<img>`.
-4. **Meet Our Team** was not changed. The report's team items are role names, name spellings,
-   photos, links and the centred last row. Most of them are edited in the team Google Sheet (tab gid=0).
+   - Real student photos can replace the illustrated avatars in Testimonials (Adil Asif, Hadiaa,
+     Mahnoor Zahid, Hamza Usman, Sana Khan, Faisal Raza), with the students' permission. Save the
+     photo over the matching file in `assets/testimonials/` and change the `.svg` to `.jpg` in the `<img>`.
+   - To change a Free Services image, replace the file with the same name in `assets/free-services/`.
+     A square image with a transparent background works best.
+4. **Meet Our Team content.** The report's team items are role names, name spellings, photos and
+   links. They are edited in the team Google Sheet (tab gid=0). Only the card design was changed here.
 
 `assets/phone_app_secreenshort/mobileapp.png` (the splash screen) is no longer used, but it is kept in the folder.

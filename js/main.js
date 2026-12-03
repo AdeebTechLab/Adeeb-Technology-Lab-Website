@@ -6,77 +6,137 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ========== THEME TOGGLE ==========
+    // Dark is the default; the choice is saved as 'adeeb-theme'.
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     const html = document.documentElement;
 
-    const savedTheme = localStorage.getItem('adeeb-theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
+    let savedTheme = 'dark';
+    try {
+        if (localStorage.getItem('adeeb-theme') === 'light') savedTheme = 'light';
+    } catch (e) { /* storage blocked: keep the default */ }
+    applyTheme(savedTheme);
 
     themeToggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('adeeb-theme', next);
-        updateThemeIcon(next);
+        const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('adeeb-theme', next); } catch (e) { /* not saved */ }
     });
 
-    function updateThemeIcon(theme) {
+    function applyTheme(theme) {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', theme);
         themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
+        themeToggle.title = `Switch to ${next} theme`;
+        if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#222d38' : '#f4f6f8');
     }
 
-    // ========== NAVBAR SCROLL ==========
+    // ========== NAVBAR SCROLL + PROGRESS BAR ==========
     const navbar = document.getElementById('navbar');
     const backToTop = document.getElementById('backToTop');
+    const progressBar = document.querySelector('.scroll-progress span');
 
-    window.addEventListener('scroll', () => {
+    function updateProgress() {
+        if (!progressBar) return;
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    function onScroll() {
         const scrollY = window.scrollY;
-
-        if (scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        if (scrollY > 500) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
-
+        navbar.classList.toggle('scrolled', scrollY > 8);
+        backToTop.classList.toggle('visible', scrollY > 500);
+        updateProgress();
         updateActiveNavLink();
-    });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateProgress);
 
     backToTop.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // ========== MOBILE MENU ==========
+    // Below 1100px the links open as a panel under the header.
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
 
+    function setMenu(open) {
+        hamburger.classList.toggle('active', open);
+        navLinks.classList.toggle('active', open);
+        navbar.classList.toggle('menu-open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-        document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        setMenu(!navLinks.classList.contains('active'));
     });
 
-    navLinks.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
     });
 
-    // Close the slide-in menu if the window grows to desktop width
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', e => {
-        if (e.matches) {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            document.body.style.overflow = '';
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+            setMenu(false);
+            hamburger.focus();
         }
+    });
+
+    // Close the menu if the window grows to desktop width
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', e => {
+        if (e.matches) setMenu(false);
+    });
+
+    // ========== TYPED WORDS (hero) ==========
+    // Types and deletes each word in data-words (separated by |).
+    document.querySelectorAll('.typed[data-words]').forEach(el => {
+        const words = el.dataset.words.split('|').map(w => w.trim()).filter(Boolean);
+        if (!words.length) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            el.textContent = words.join(', ');
+            return;
+        }
+
+        const srText = document.createElement('span');
+        srText.className = 'sr-only';
+        srText.textContent = words.join(', ');
+        const shown = document.createElement('span');
+        shown.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        const caret = document.createElement('span');
+        caret.className = 'type-caret';
+        shown.append(text, caret);
+        el.replaceChildren(srText, shown);
+
+        let index = 0;
+        let length = 0;
+        let deleting = false;
+
+        const step = () => {
+            const word = words[index];
+            length += deleting ? -1 : 1;
+            text.textContent = word.slice(0, length);
+
+            if (!deleting && length === word.length) {
+                deleting = true;
+                setTimeout(step, 1600);
+            } else if (deleting && length === 0) {
+                deleting = false;
+                index = (index + 1) % words.length;
+                setTimeout(step, 250);
+            } else {
+                setTimeout(step, deleting ? 40 : 85);
+            }
+        };
+        step();
     });
 
     // ========== ACTIVE NAV LINK ==========
@@ -84,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const NAV_ALIASES = {
         'downloads': 'mobile-apps',      // Apps
         'free-services': 'mobile-apps',  // Apps (public store profiles)
+        'portfolios': 'projects-made',   // Projects (portfolio websites)
         'logo': 'profile'                // About (company history)
     };
 
@@ -340,13 +401,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('aos-animate');
+                const el = entry.target;
+                // data-delay (ms) staggers the reveal; it is removed afterwards
+                // so it never slows down the element's hover transitions.
+                const delay = parseInt(el.dataset.delay, 10) || 0;
+                if (delay) {
+                    el.style.transitionDelay = `${delay}ms`;
+                    setTimeout(() => { el.style.transitionDelay = ''; }, delay + 800);
+                }
+                el.classList.add('aos-animate');
 
-                if (entry.target.closest('.hero')) {
+                if (el.classList.contains('hero-stats')) {
                     animateCounters();
                 }
 
-                observer.unobserve(entry.target);
+                observer.unobserve(el);
             }
         });
     }, observerOptions);
@@ -383,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(csv => {
                 const lines = csv.trim().split('\n');
                 if (lines.length < 2) {
-                    teamGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No team members found.</p>';
+                    teamGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">No team members found.</p>';
                     return;
                 }
 
@@ -393,6 +462,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const imgIdx = headers.indexOf('Image');
                 const emailIdx = headers.indexOf('Email');
                 const githubIdx = headers.indexOf('Github');
+                // Optional: add a "LinkedIn" column to the sheet to show a LinkedIn button
+                const linkedinIdx = headers.findIndex(h => h.toLowerCase() === 'linkedin');
+
+                // Sheet values go into HTML, so escape them; links must be web addresses
+                const webLink = (url) => (/^https?:\/\//i.test(url) ? escapeHTML(url) : '');
 
                 let html = '';
                 for (let i = 1; i < lines.length; i++) {
@@ -401,31 +475,34 @@ document.addEventListener('DOMContentLoaded', () => {
                     const dept = row[deptIdx] || '';
                     const img = row[imgIdx] || '';
                     const email = row[emailIdx] || '';
-                    const github = row[githubIdx] || '';
+                    const github = webLink(row[githubIdx] || '');
+                    const linkedin = linkedinIdx >= 0 ? webLink(row[linkedinIdx] || '') : '';
 
                     if (!name) continue;
 
+                    const safeName = escapeHTML(name);
+                    const social = [
+                        github && `<a href="${github}" target="_blank" rel="noopener" aria-label="${safeName} on GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>`,
+                        linkedin && `<a href="${linkedin}" target="_blank" rel="noopener" aria-label="${safeName} on LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>`,
+                        email && `<a href="mailto:${escapeHTML(email)}" aria-label="Email ${safeName}" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>`,
+                    ].filter(Boolean).join('');
+
                     html += `
                         <article class="team-card">
-                            <div class="team-image">
-                                <img src="${img}" alt="${name}" onerror="this.onerror=null;this.src='assets/adeeb.png';">
+                            <div class="team-photo">
+                                <img src="${escapeHTML(img)}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/adeeb.png';">
                             </div>
-                            <div class="team-info">
-                                <h3>${name}</h3>
-                                <p class="team-role">${dept}</p>
-                                <div class="team-links">
-                                    ${github ? `<a href="${github}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>` : ''}
-                                    ${email ? `<a href="mailto:${email}" aria-label="Email"><i class="fas fa-envelope"></i></a>` : ''}
-                                </div>
-                            </div>
+                            <h3 class="team-name">${safeName}</h3>
+                            ${dept ? `<span class="team-role">${escapeHTML(dept)}</span>` : ''}
+                            ${social ? `<div class="team-social">${social}</div>` : ''}
                         </article>`;
                 }
 
-                teamGrid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No team members found.</p>';
+                teamGrid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">No team members found.</p>';
             })
             .catch(err => {
                 console.error('Team load error:', err);
-                teamGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);"><i class="fas fa-exclamation-triangle"></i> Could not load team data. Make sure the Google Sheet is published to the web.</p>';
+                teamGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);"><i class="fas fa-exclamation-triangle"></i> Could not load team data. Make sure the Google Sheet is published to the web.</p>';
             });
 
         function parseCSVRow(row) {
@@ -451,6 +528,12 @@ document.addEventListener('DOMContentLoaded', () => {
             result.push(current.trim());
             return result;
         }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+            }[ch]));
+        }
     }
 
     // ========== LOGO FROM GOOGLE SHEETS ==========
@@ -467,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(csv => {
                 const lines = csv.trim().split('\n');
                 if (lines.length < 2) {
-                    logoGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No logos found.</p>';
+                    logoGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">No logos found.</p>';
                     return;
                 }
 
@@ -505,11 +588,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         </article>`;
                 }
 
-                logoGrid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No logos found.</p>';
+                logoGrid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">No logos found.</p>';
             })
             .catch(err => {
                 console.error('Logo load error:', err);
-                logoGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);"><i class="fas fa-exclamation-triangle"></i> Could not load logo data. Make sure the Google Sheet is published to the web.</p>';
+                logoGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);"><i class="fas fa-exclamation-triangle"></i> Could not load logo data. Make sure the Google Sheet is published to the web.</p>';
             });
 
         function parseCSVRow(row) {
@@ -536,6 +619,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return result;
         }
     }
+
+    // ========== INITIAL STATE ==========
+    // Header, progress bar and menu highlight match the scroll position on load
+    onScroll();
 
     // ========== PRELOADER REMOVE ==========
     document.body.classList.add('loaded');
