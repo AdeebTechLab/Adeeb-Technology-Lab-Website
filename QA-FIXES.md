@@ -33,7 +33,8 @@ editing portfolio), and every layout fix below is kept in the section it belongs
   are saved in `assets/free-services/`, so they no longer depend on other websites and can't break:
   - Photoshop, AutoCAD, Arduino and Microsoft Office use each product's own logo (from Wikimedia
     Commons, cropped to the icon only).
-  - Software (laptop) and Books use Microsoft's Fluent Emoji 3D images (MIT licence).
+  - Software (a software box with an install disc) and Books (a stack of hardback books) use
+    icons drawn for this site.
 - "AutoCad" changed to "AutoCAD".
 
 **Course Videos**
@@ -50,7 +51,7 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 
 **Card design (all sections)**
 - Every content card uses one design, taken from `team-cards-redesign.html`. That covers Services,
-  Free Services, Course Videos, Downloads info, Public Profiles, Projects, Company History, Team,
+  Free Services, Course Videos, Downloads info, Public Profiles, Projects, Team,
   Testimonials and Contact:
   - 12px corners.
   - A short orange line on top that grows across the card on hover.
@@ -62,8 +63,10 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 - The contact form and the store badges only take the new corners.
 
 **Meet Our Team**
-- The cards follow the reference design exactly, 5 per row on desktop and 2 per row on phones.
-- A LinkedIn button appears automatically if a "LinkedIn" column is added to the team Google Sheet.
+- 5 cards per row on desktop and 2 per row on phones.
+- The cards are compact: a 96px photo, the name, a small role label, and a plain GitHub icon
+  (no box) at the bottom. The Email button was removed; the sheet's Email column is no longer shown.
+- A LinkedIn icon appears automatically if a "LinkedIn" column is added to the team Google Sheet.
 - Names and links from the Google Sheet are escaped before going into the page, and GitHub/LinkedIn
   links only show if they are web addresses.
 
@@ -98,8 +101,10 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 - Removed "Thank you for Paying Attention!" and added a WhatsApp Channel button.
 
 **Company History**
-- Cards are centred and use the full width. The section's class `logo` was accidentally
-  inheriting the navbar logo's flex layout.
+- Shown as a timeline instead of cards: the logos sit in one row joined by a line, each with its
+  years and name below. The newest logo has an orange outline. On phones the timeline runs
+  top to bottom. The sheet's row order is the timeline order; the S.No column is no longer shown.
+- The section's class `logo` was accidentally inheriting the navbar logo's flex layout.
 
 **Testimonials**
 - Heading changed to "What Our Students Say".
@@ -108,9 +113,8 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 - Stock photos replaced with initials.
 - Tooba and Arham now show their real photos (from the old team photos, `assets/team/toba.jpg` and
   `assets/team/arham.jpg`).
-- The other six students have illustrated avatars in `assets/testimonials/`, made with DiceBear's
-  "Avataaars" style (free for personal and commercial use). They have South Asian skin tones, and
-  Hadiaa and Sana Khan wear a hijab. They are drawings, not photos of real people.
+- The other six students (Adil Asif, Hadiaa, Mahnoor Zahid, Hamza Usman, Sana Khan, Faisal Raza)
+  show photos in `assets/testimonials/`, cropped to 160×160 squares around the face.
 
 **Contact**
 - Required fields are marked with *, and Message is marked optional.
@@ -119,6 +123,10 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 - Phone numbers are shown in one format, with city names, and can be tapped to call:
   - Bahawalpur +92 339 3900444
   - Islamabad +92 309 2333121
+- The info cards and the form are the same height.
+- "Connect with Us on Other Platforms" is a panel: a short intro on the left and a grid of
+  labelled links (icon and platform name) on the right. On hover the icon takes the platform's
+  own colour. The colour is set on each link as `style="--brand: …"`.
 
 **Footer**
 - Uses the real logo.
@@ -145,9 +153,8 @@ editing portfolio), and every layout fix below is kept in the section it belongs
    images load from third parties. Please read them before publishing. They are not legal advice.
 3. **Optional content.**
    - Real course ratings can be added back per course if you have them.
-   - Real student photos can replace the illustrated avatars in Testimonials (Adil Asif, Hadiaa,
-     Mahnoor Zahid, Hamza Usman, Sana Khan, Faisal Raza), with the students' permission. Save the
-     photo over the matching file in `assets/testimonials/` and change the `.svg` to `.jpg` in the `<img>`.
+   - To change a Testimonials photo, save a square photo over the matching `.jpg` in
+     `assets/testimonials/` (160×160 or larger). Use only photos the student agreed to share.
    - To change a Free Services image, replace the file with the same name in `assets/free-services/`.
      A square image with a transparent background works best.
 4. **Meet Our Team content.** The report's team items are role names, name spellings, photos and

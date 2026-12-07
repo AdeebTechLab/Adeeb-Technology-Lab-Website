@@ -250,7 +250,6 @@ button:not(:disabled) {
 .course-card,
 .free-service-card,
 .adeeb-card-proj,
-.logo-card,
 .team-card,
 .testimonial-card,
 .contact-item,
@@ -268,7 +267,6 @@ button:not(:disabled) {
 .course-card,
 .free-service-card,
 .adeeb-card-proj,
-.logo-card,
 .team-card,
 .testimonial-card,
 .contact-item,
@@ -285,7 +283,6 @@ button:not(:disabled) {
 .course-card::before,
 .free-service-card::before,
 .adeeb-card-proj::before,
-.logo-card::before,
 .team-card::before,
 .testimonial-card::before,
 .contact-item::before,
@@ -310,7 +307,6 @@ button:not(:disabled) {
 .course-card:hover,
 .free-service-card:hover,
 .adeeb-card-proj:hover,
-.logo-card:hover,
 .team-card:hover,
 .testimonial-card:hover,
 .contact-item:hover,
@@ -326,7 +322,6 @@ button:not(:disabled) {
 .course-card:hover::before,
 .free-service-card:hover::before,
 .adeeb-card-proj:hover::before,
-.logo-card:hover::before,
 .team-card:hover::before,
 .testimonial-card:hover::before,
 .contact-item:hover::before,
@@ -339,7 +334,6 @@ button:not(:disabled) {
 .course-box::after,
 .about-card::after,
 .adeeb-card-proj::after,
-.logo-card::after,
 .team-card::after,
 .testimonial-card::after,
 .contact-item::after,
@@ -1869,10 +1863,7 @@ a.logo {
 }
 
 /* ========== PROJECTS ========== */
-.proj-wrapper {
-    overflow-x: auto;
-}
-
+/* No overflow on the wrapper: it would cut off the top of a card when it lifts on hover */
 .proj-scroll-container {
     display: flex;
     flex-wrap: wrap;
@@ -2262,92 +2253,118 @@ a.logo {
 }
 
 /* ========== COMPANY HISTORY ========== */
-.logo-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+/* A timeline: the logos in order, joined by a line. One row on wider screens,
+   one column on phones. Any number of logos fits the row. */
+.history-timeline {
+    --tile: 132px;
+    --timeline-gap: 20px;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--timeline-gap);
+    padding-top: 8px; /* room for the hover lift */
 }
 
-.logo-grid > .logo-card {
-    flex: 0 0 calc((100% - 3 * 20px) / 4);
-}
-
-.logo-grid > p,
-.logo-grid > .team-loading {
-    flex-basis: 100%;
-}
-
-.logo-card {
+.history-item {
     position: relative;
-    padding: 20px;
+    z-index: 0; /* own layer, so the line passes under the logos */
     text-align: center;
 }
 
-.logo-serial {
+/* The line from this logo to the next one */
+.history-item:not(:last-child)::after {
+    content: "";
     position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 2;
-    padding: 3px 9px;
-    border: 1px solid var(--chip-line);
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-size: 0.72rem;
-    font-weight: 700;
+    top: calc(var(--tile) / 2 - 1px);
+    left: 50%;
+    z-index: -1;
+    width: calc(100% + var(--timeline-gap));
+    height: 2px;
+    background: var(--line-strong);
 }
 
-.logo-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 140px;
-    margin-bottom: 16px;
-    overflow: hidden;
-    border-radius: 8px;
+.history-logo {
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    margin: 0 auto 16px;
+    padding: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
     background: var(--page-deep);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.logo-image img {
-    max-width: 100%;
-    max-height: 100%;
+.history-logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
     object-fit: contain;
 }
 
-.logo-info h3 {
-    margin-bottom: 4px;
-    font-size: 1rem;
-    font-weight: 700;
+.history-item:hover .history-logo {
+    border-color: var(--accent);
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-4px);
 }
 
-.logo-date {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 5px 12px;
-    border: 1px solid var(--chip-line);
-    border-radius: 6px;
-    background: var(--accent-soft);
+/* The newest logo is the one in use today */
+.history-item:last-child .history-logo {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.history-date {
+    display: block;
+    margin-bottom: 4px;
     color: var(--accent-text);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.history-info h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 @media (max-width: 1024px) {
-    .logo-grid > .logo-card {
-        flex-basis: calc((100% - 2 * 20px) / 3);
+    .history-timeline {
+        --tile: 104px;
+        --timeline-gap: 16px;
     }
 }
 
+/* Phones: one logo per row, with the line running down the left */
 @media (max-width: 768px) {
-    .logo-grid > .logo-card {
-        flex-basis: calc((100% - 20px) / 2);
+    .history-timeline {
+        --tile: 84px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-flow: row;
+        max-width: 420px;
+        margin: 0 auto;
     }
-}
 
-@media (max-width: 480px) {
-    .logo-grid > .logo-card {
-        flex-basis: 100%;
+    .history-item {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        text-align: left;
+    }
+
+    .history-item:not(:last-child)::after {
+        top: calc(var(--tile) / 2);
+        left: calc(var(--tile) / 2 - 1px);
+        width: 2px;
+        height: calc(100% + var(--timeline-gap));
+    }
+
+    .history-logo {
+        flex-shrink: 0;
+        margin: 0;
     }
 }
 
@@ -2377,15 +2394,15 @@ a.logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px 20px 22px;
+    padding: 22px 16px 16px;
     text-align: center;
 }
 
 /* Photo in a gradient ring */
 .team-photo {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 18px;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
     padding: 4px;
     border-radius: 50%;
     background: var(--ring);
@@ -2402,56 +2419,48 @@ a.logo {
     background: var(--surface-2);
 }
 
-/* Room for two lines so every card lines up, even when a name wraps */
 .team-name {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.6em;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.3;
+    text-wrap: balance;
 }
 
 .team-role {
     display: inline-block;
-    margin: 6px 0 20px;
-    padding: 5px 12px;
+    margin: 6px 0 10px;
+    padding: 2px 8px;
     border: 1px solid var(--chip-line);
-    border-radius: 6px;
+    border-radius: 5px;
     background: var(--accent-soft);
     color: var(--accent-text);
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 600;
+    line-height: 1.5;
 }
 
-/* Social buttons sit at the bottom, under a divider, so they line up across a row */
+/* Plain icon links (no box) at the bottom, so they line up across a row */
 .team-social {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    width: 100%;
+    gap: 6px;
     margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
 }
 
 .team-social a {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-size: 0.95rem;
-    transition: background-color 0.25s, color 0.25s, transform 0.25s;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--ink-muted);
+    font-size: 1.15rem;
+    transition: color 0.25s, transform 0.25s;
 }
 
 .team-social a:hover,
 .team-social a:focus-visible {
-    background: var(--accent);
-    color: var(--on-accent);
+    color: var(--accent-text);
     transform: translateY(-2px);
 }
 
@@ -2481,20 +2490,21 @@ a.logo {
     }
 
     .team-card {
-        padding: 24px 12px 18px;
+        padding: 18px 10px 12px;
     }
 
     .team-photo {
-        width: 88px;
-        height: 88px;
+        width: 76px;
+        height: 76px;
+        margin-bottom: 10px;
     }
 
     .team-name {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .team-role {
-        font-size: 0.62rem;
+        font-size: 0.6rem;
     }
 }
 
@@ -2649,7 +2659,7 @@ a.logo {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 32px;
-    align-items: start;
+    align-items: stretch; /* info column and form end at the same line */
 }
 
 .contact-info {
@@ -2660,6 +2670,7 @@ a.logo {
 
 .contact-item {
     display: flex;
+    flex: 1 1 0; /* cards share the column height equally */
     align-items: center;
     gap: 16px;
     padding: 20px;
@@ -2788,49 +2799,117 @@ a.logo {
     color: var(--ink-faint);
 }
 
-/* Social platforms under the contact form */
+/* Social platforms under the contact form: a panel with a short intro on the left
+   and a grid of labelled links on the right */
 .contact-social-platforms {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: center;
     margin-top: 48px;
-    padding-top: 36px;
-    border-top: 1px solid var(--line);
-    text-align: center;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background:
+        radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 45%),
+        var(--surface);
 }
 
-.contact-social-platforms h3 {
-    margin-bottom: 20px;
-    font-size: 1.25rem;
+.social-platforms-intro h3 {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
     font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.social-platforms-intro p {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
 }
 
 .social-platform-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-}
-
-.social-platform-btn {
     display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    font-size: 1.2rem;
-    color: var(--ink-muted);
-    transition: border-color 0.18s, color 0.18s, transform 0.18s;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
 }
 
-.social-platform-btn:hover {
-    border-color: var(--accent);
+/* Each link: icon tile, name, and an "opens in a new tab" arrow in the corner on hover.
+   --brand is the platform's colour, set on the link in the HTML */
+.social-platform-btn {
+    --brand-ink: #ffffff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px 14px 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-platform-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--accent-soft);
     color: var(--accent-text);
-    transform: translateY(-3px);
+    font-size: 1.05rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-platform-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.social-platform-go {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.social-platform-btn:hover,
+.social-platform-btn:focus-visible {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.social-platform-btn:hover .social-platform-icon,
+.social-platform-btn:focus-visible .social-platform-icon {
+    background: var(--brand, var(--accent));
+    color: var(--brand-ink);
+}
+
+.social-platform-btn:hover .social-platform-go,
+.social-platform-btn:focus-visible .social-platform-go {
+    opacity: 1;
+    transform: none;
 }
 
 @media (max-width: 1024px) {
     .contact-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-social-platforms {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
     }
 }
 
@@ -2841,6 +2920,26 @@ a.logo {
 
     .contact-form {
         padding: 24px 20px;
+    }
+
+    .contact-social-platforms {
+        padding: 24px 20px;
+    }
+
+    .social-platform-links {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .social-platform-btn {
+        gap: 10px;
+        padding-right: 10px;
+        font-size: 0.85rem;
+    }
+
+    .social-platform-go {
+        display: none;
     }
 }
 
@@ -3184,12 +3283,12 @@ a.logo {
 }
 
 /* Cards that fade in keep the card hover (lift, border, glow) once they are visible */
-:is(.course-box, .about-card, .course-card, .free-service-card, .adeeb-card-proj, .logo-card,
+:is(.course-box, .about-card, .course-card, .free-service-card, .adeeb-card-proj,
     .team-card, .testimonial-card, .contact-item, .download-info-box, .portfolio-card)[data-aos].aos-animate {
     transition: opacity 0.7s var(--ease), transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-:is(.course-box, .about-card, .course-card, .free-service-card, .adeeb-card-proj, .logo-card,
+:is(.course-box, .about-card, .course-card, .free-service-card, .adeeb-card-proj,
     .team-card, .testimonial-card, .contact-item, .download-info-box, .portfolio-card)[data-aos].aos-animate:hover {
     transform: translateY(-6px);
 }

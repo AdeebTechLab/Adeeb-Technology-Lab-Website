@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bk-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cb6ff"/>
+      <stop offset=".22" stop-color="#3b82f6"/>
+      <stop offset=".62" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="bk-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset=".22" stop-color="#e53935"/>
+      <stop offset=".62" stop-color="#c62828"/>
+      <stop offset="1" stop-color="#6d1414"/>
+    </linearGradient>
+    <linearGradient id="bk-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ee7a0"/>
+      <stop offset=".22" stop-color="#22c55e"/>
+      <stop offset=".62" stop-color="#16a34a"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="bk-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a87a12"/>
+      <stop offset=".3" stop-color="#fde68a"/>
+      <stop offset=".65" stop-color="#d4a017"/>
+      <stop offset="1" stop-color="#7a5a0e"/>
+    </linearGradient>
+    <linearGradient id="bk-pages" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#e9dcb8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 -13)">
+    <g transform="translate(126 198) rotate(0)">
+    <path d="M-93 -30 H102 Q105 -30 105 -27 V27 Q105 30 102 30 H-93 Q-105 30 -105 18 V-18 Q-105 -30 -93 -30 Z" fill="url(#bk-blue)"/>
+    <path d="M61.8 -22 H105 V22 H61.8 Q55.8 0 61.8 -22 Z" fill="url(#bk-pages)"/>
+    <path d="M66.8 -13.2 H104" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M66.8 -4.4 H104" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M66.8 4.4 H104" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M66.8 13.2 H104" stroke="#d9c9a0" stroke-width="1.6"/>
+    <rect x="-84.0" y="-30" width="7.2" height="60" fill="url(#bk-gold)"/>
+    <rect x="41.4" y="-30" width="7.2" height="60" fill="url(#bk-gold)"/>
+    <rect x="-48.3" y="-12.6" width="71.4" height="25.2" rx="3" fill="#fff6dc" stroke="url(#bk-gold)" stroke-width="2"/>
+    <path d="M-40.3 -3.0 H15.1 M-40.3 5.0 H-4.0" stroke="#1e3a8a" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-99" y="-26" width="152.8" height="8.4" rx="4.2" fill="#fff" fill-opacity=".28"/>
+  </g>
+    <g transform="translate(134 139) rotate(2)">
+    <path d="M-86.4 -29 H95 Q98 -29 98 -26 V26 Q98 29 95 29 H-86.4 Q-98 29 -98 17.4 V-17.4 Q-98 -29 -86.4 -29 Z" fill="url(#bk-red)"/>
+    <path d="M56.2 -21 H98 V21 H56.2 Q50.2 0 56.2 -21 Z" fill="url(#bk-pages)"/>
+    <path d="M61.2 -12.6 H97" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M61.2 -4.2 H97" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M61.2 4.2 H97" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M61.2 12.6 H97" stroke="#d9c9a0" stroke-width="1.6"/>
+    <rect x="-78.4" y="-29" width="7.0" height="58" fill="url(#bk-gold)"/>
+    <rect x="36.5" y="-29" width="7.0" height="58" fill="url(#bk-gold)"/>
+    <rect x="-45.1" y="-12.2" width="66.6" height="24.4" rx="3" fill="#fff6dc" stroke="url(#bk-gold)" stroke-width="2"/>
+    <path d="M-37.1 -2.9 H13.6 M-37.1 4.9 H-3.8" stroke="#6d1414" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-92" y="-25" width="140.2" height="8.1" rx="4.1" fill="#fff" fill-opacity=".28"/>
+  </g>
+    <g transform="translate(120 82) rotate(-3)">
+    <path d="M-80.8 -28 H89 Q92 -28 92 -25 V25 Q92 28 89 28 H-80.8 Q-92 28 -92 16.799999999999997 V-16.799999999999997 Q-92 -28 -80.8 -28 Z" fill="url(#bk-green)"/>
+    <path d="M51.7 -21 H92 V21 H51.7 Q45.7 0 51.7 -21 Z" fill="url(#bk-pages)"/>
+    <path d="M56.7 -12.6 H91" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M56.7 -4.2 H91" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M56.7 4.2 H91" stroke="#d9c9a0" stroke-width="1.6"/>
+    <path d="M56.7 12.6 H91" stroke="#d9c9a0" stroke-width="1.6"/>
+    <rect x="-73.6" y="-28" width="6.7" height="56" fill="url(#bk-gold)"/>
+    <rect x="32.6" y="-28" width="6.7" height="56" fill="url(#bk-gold)"/>
+    <rect x="-42.3" y="-11.8" width="62.6" height="23.5" rx="3" fill="#fff6dc" stroke="url(#bk-gold)" stroke-width="2"/>
+    <path d="M-34.3 -2.8 H12.2 M-34.3 4.7 H-3.5" stroke="#14532d" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-86" y="-24" width="129.7" height="7.8" rx="3.9" fill="#fff" fill-opacity=".28"/>
+  </g>
+  </g>
+</svg>

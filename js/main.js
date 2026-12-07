@@ -460,7 +460,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const nameIdx = headers.indexOf('Name');
                 const deptIdx = headers.indexOf('Department');
                 const imgIdx = headers.indexOf('Image');
-                const emailIdx = headers.indexOf('Email');
                 const githubIdx = headers.indexOf('Github');
                 // Optional: add a "LinkedIn" column to the sheet to show a LinkedIn button
                 const linkedinIdx = headers.findIndex(h => h.toLowerCase() === 'linkedin');
@@ -474,7 +473,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const name = row[nameIdx] || '';
                     const dept = row[deptIdx] || '';
                     const img = row[imgIdx] || '';
-                    const email = row[emailIdx] || '';
                     const github = webLink(row[githubIdx] || '');
                     const linkedin = linkedinIdx >= 0 ? webLink(row[linkedinIdx] || '') : '';
 
@@ -484,7 +482,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const social = [
                         github && `<a href="${github}" target="_blank" rel="noopener" aria-label="${safeName} on GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>`,
                         linkedin && `<a href="${linkedin}" target="_blank" rel="noopener" aria-label="${safeName} on LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>`,
-                        email && `<a href="mailto:${escapeHTML(email)}" aria-label="Email ${safeName}" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>`,
                     ].filter(Boolean).join('');
 
                     html += `
@@ -555,12 +552,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
-                const snoIdx = headers.findIndex(h => /s\.?\s*no|serial|sno/i.test(h));
                 const nameIdx = headers.findIndex(h => /company|name/i.test(h));
                 const dateIdx = headers.findIndex(h => /date/i.test(h));
                 const imgIdx = headers.findIndex(h => /logo|image|img/i.test(h));
 
-                const si = snoIdx >= 0 ? snoIdx : 0;
                 const ni = nameIdx >= 0 ? nameIdx : 1;
                 const di = dateIdx >= 0 ? dateIdx : 2;
                 const ii = imgIdx >= 0 ? imgIdx : 3;
@@ -568,24 +563,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 let html = '';
                 for (let i = 1; i < lines.length; i++) {
                     const row = parseCSVRow(lines[i]);
-                    const sno = row[si] || '';
                     const name = row[ni] || '';
-                    const date = row[di] || '';
+                    // "2009-2012" is shown as "2009–2012"
+                    const date = (row[di] || '').replace(/\s*-\s*/, '–');
                     const img = row[ii] || '';
 
                     if (!name && !img) continue;
 
+                    // Timeline step; the sheet's row order is the timeline order
                     html += `
-                        <article class="logo-card">
-                            ${sno ? `<span class="logo-serial">${sno}</span>` : ''}
-                            <div class="logo-image">
-                                <img src="${img}" alt="${name}" onerror="this.onerror=null;this.src='assets/adeeb.png';">
+                        <div class="history-item">
+                            <div class="history-logo">
+                                <img src="${img}" alt="${name} logo" loading="lazy" onerror="this.onerror=null;this.src='assets/adeeb.png';">
                             </div>
-                            <div class="logo-info">
+                            <div class="history-info">
+                                ${date ? `<span class="history-date">${date}</span>` : ''}
                                 <h3>${name}</h3>
-                                ${date ? `<p class="logo-date">${date}</p>` : ''}
                             </div>
-                        </article>`;
+                        </div>`;
                 }
 
                 logoGrid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">No logos found.</p>';
