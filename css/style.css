@@ -2172,7 +2172,7 @@ a.logo {
     padding: 56px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
+    border-radius: 0; /* square corners */
 }
 
 .profile-grid::before {
