@@ -1106,10 +1106,42 @@ a.logo {
     color: var(--on-accent);
 }
 
+/* Services cards: clean centred layout - icon chip on top, title below */
+.course-box {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 30px 18px;
+    text-align: center;
+}
+
+/* Soft glow sits behind the centred icon instead of the left side */
+.course-box::after {
+    top: 14px;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    transform: translateX(-50%);
+}
+
+.course-box-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 1.3rem;
+    border-radius: 16px;
+}
+
 .course-box h3 {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+}
+
+/* Title picks up the accent colour on hover */
+.course-box:hover h3 {
+    color: var(--accent-text);
 }
 
 @media (max-width: 1024px) {
@@ -1402,18 +1434,6 @@ a.logo {
     padding: 14px 16px 16px;
 }
 
-.course-category {
-    align-self: flex-start;
-    margin-bottom: 10px;
-    padding: 4px 10px;
-    border: 1px solid var(--chip-line);
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-size: 0.72rem;
-    font-weight: 600;
-}
-
 /* Room for two lines so the rows below line up across cards */
 .course-body h3 {
     min-height: calc(1.35em * 2);
@@ -1427,22 +1447,22 @@ a.logo {
 .course-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
-    margin: 0 0 16px;
+    gap: 6px 14px;
+    margin: 0 0 14px;
     padding: 0;
     list-style: none;
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     color: var(--ink-muted);
 }
 
 .course-meta li {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .course-meta i {
-    font-size: 0.85em;
+    font-size: 0.8em;
     color: var(--accent-text);
 }
 
@@ -1459,17 +1479,17 @@ a.logo {
 .course-author {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .course-author img {
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
     object-fit: cover;
     border: 2px solid transparent;
     border-radius: 50%;
@@ -1478,7 +1498,7 @@ a.logo {
 
 .course-author small {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.6rem;
     font-weight: 500;
     color: var(--ink-faint);
 }
@@ -1863,16 +1883,30 @@ a.logo {
 }
 
 /* ========== PROJECTS ========== */
-/* No overflow on the wrapper: it would cut off the top of a card when it lifts on hover */
+/* Auto-scrolling carousel: the cards slide left forever (main.js appends a
+   second copy of every card so the loop is seamless). The wrapper clips the
+   track; padding leaves room so a card is not cut off when it lifts on hover. */
+.proj-wrapper {
+    overflow: hidden;
+    padding: 16px 0 24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
 .proj-scroll-container {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: 20px;
+    width: max-content;
+    animation: proj-marquee 40s linear infinite;
+}
+
+.proj-wrapper:hover .proj-scroll-container {
+    animation-play-state: paused;
 }
 
 .proj-scroll-container > .adeeb-card-proj {
-    flex: 0 0 calc((100% - 3 * 20px) / 4);
+    flex: 0 0 280px;
 }
 
 .adeeb-card-proj {
@@ -1961,21 +1995,9 @@ a.logo {
     color: var(--danger);
 }
 
-@media (max-width: 1100px) {
-    .proj-scroll-container > .adeeb-card-proj {
-        flex-basis: calc((100% - 2 * 20px) / 3);
-    }
-}
-
-@media (max-width: 900px) {
-    .proj-scroll-container > .adeeb-card-proj {
-        flex-basis: calc((100% - 20px) / 2);
-    }
-}
-
 @media (max-width: 768px) {
     .proj-scroll-container > .adeeb-card-proj {
-        flex-basis: 100%;
+        flex-basis: 240px;
     }
 }
 
@@ -2100,16 +2122,6 @@ a.logo {
     font-size: 1rem;
 }
 
-.portfolio-chip {
-    padding: 4px 10px;
-    border: 1px solid var(--chip-line);
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-size: 0.72rem;
-    font-weight: 600;
-}
-
 .portfolio-body h3 {
     margin-bottom: 8px;
     font-size: 1.15rem;
@@ -2168,23 +2180,6 @@ a.logo {
     grid-template-columns: 300px minmax(0, 1fr);
     gap: 56px;
     align-items: center;
-    overflow: hidden;
-    padding: 56px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0; /* square corners */
-}
-
-.profile-grid::before {
-    content: '';
-    position: absolute;
-    top: -96px;
-    left: -96px;
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow-strong), transparent 70%);
-    pointer-events: none;
 }
 
 .profile-image,
@@ -2197,15 +2192,16 @@ a.logo {
     justify-content: center;
 }
 
-/* Round photo with an orange ring and glow */
+/* Portrait photo (taller than wide) with slightly rounded corners,
+   an orange ring and glow */
 .profile-image img {
     width: 240px;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 50% 22%;
     border: 8px solid var(--surface);
-    border-radius: 50%;
+    border-radius: var(--radius-lg);
     box-shadow: 0 0 0 4px var(--accent), 0 0 60px -6px rgba(255, 142, 1, 0.55);
 }
 
@@ -2238,15 +2234,10 @@ a.logo {
     .profile-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
-        padding: 40px 32px;
     }
 }
 
 @media (max-width: 480px) {
-    .profile-grid {
-        padding: 32px 20px;
-    }
-
     .profile-image img {
         width: 208px;
     }
@@ -2654,6 +2645,101 @@ a.logo {
     }
 }
 
+/* ========== STUDENT VERIFICATION ========== */
+/* Wide feature panel: logo, copy and a call-to-action in one row */
+.verify-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 34px 40px;
+    overflow: hidden;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--ring) border-box;
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+}
+
+/* Soft glow in the top-right corner */
+.verify-panel::after {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+}
+
+.verify-logo {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 200px;
+    height: 200px;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--ring);
+}
+
+.verify-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: var(--page-deep);
+}
+
+.verify-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.verify-body .section-badge {
+    margin-bottom: 8px;
+}
+
+.verify-body h2 {
+    margin-bottom: 8px;
+    font-size: clamp(1.4rem, 1.2rem + 1vw, 1.75rem);
+    font-weight: 800;
+}
+
+.verify-body p {
+    max-width: 60ch;
+    color: var(--ink-muted);
+}
+
+.verify-btn {
+    position: relative;
+    z-index: 1;
+    flex: none;
+}
+
+@media (max-width: 768px) {
+    .verify-panel {
+        flex-direction: column;
+        gap: 18px;
+        padding: 30px 22px;
+        text-align: center;
+    }
+
+    .verify-body .section-badge {
+        justify-content: center;
+    }
+
+    .verify-body p {
+        margin-inline: auto;
+    }
+}
+
 /* ========== CONTACT ========== */
 .contact-grid {
     display: grid;
@@ -2665,15 +2751,14 @@ a.logo {
 .contact-info {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .contact-item {
     display: flex;
-    flex: 1 1 0; /* cards share the column height equally */
-    align-items: center;
+    align-items: flex-start; /* icon sticks to the top, like the text */
     gap: 16px;
-    padding: 20px;
+    padding: 22px;
 }
 
 .contact-icon {
@@ -2686,14 +2771,25 @@ a.logo {
 }
 
 .contact-item h4 {
-    margin-bottom: 2px;
-    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-size: 0.98rem;
     font-weight: 700;
 }
 
 .contact-item p {
     font-size: 0.875rem;
+    line-height: 1.7;
     color: var(--ink-muted);
+    overflow-wrap: anywhere;
+}
+
+/* Two campus blocks inside one card: space them apart */
+.contact-item h4 + p {
+    margin-bottom: 16px;
+}
+
+.contact-item p:last-child {
+    margin-bottom: 0;
 }
 
 .contact-item p a {
@@ -3343,6 +3439,17 @@ a.logo {
     }
 }
 
+/* Shifts the track by exactly one copy of the cards plus one 20px gap */
+@keyframes proj-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 10px));
+    }
+}
+
 @keyframes caret {
     50% {
         opacity: 0;
@@ -3388,6 +3495,17 @@ a.logo {
     }
 
     .mobile-apps-scroll-track {
+        animation: none !important;
+    }
+
+    /* The project cards scroll by hand instead of moving on their own */
+    .proj-wrapper {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .proj-scroll-container {
         animation: none !important;
     }
 }
