@@ -317,6 +317,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Auto-scrolling is now handled via CSS animation in style.css
     // This section disabled to prevent conflicts with CSS animation
 
+    // ========== PROJECTS MARQUEE (CSS ANIMATED) ==========
+    // Duplicate every project card once so the CSS loop (proj-marquee) is seamless
+    const projTrack = document.querySelector('.proj-scroll-container');
+    if (projTrack) {
+        Array.from(projTrack.children).forEach((card) => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
+            projTrack.appendChild(clone);
+        });
+    }
+
     // ========== COURSE VIDEO PLAYER ==========
     const videoCards = document.querySelectorAll('.course-video-card');
     const videoModal = document.getElementById('courseVideoModal');
