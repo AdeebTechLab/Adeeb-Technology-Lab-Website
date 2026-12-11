@@ -1106,10 +1106,42 @@ a.logo {
     color: var(--on-accent);
 }
 
+/* Services cards: clean centred layout - icon chip on top, title below */
+.course-box {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 30px 18px;
+    text-align: center;
+}
+
+/* Soft glow sits behind the centred icon instead of the left side */
+.course-box::after {
+    top: 14px;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    transform: translateX(-50%);
+}
+
+.course-box-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 1.3rem;
+    border-radius: 16px;
+}
+
 .course-box h3 {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+}
+
+/* Title picks up the accent colour on hover */
+.course-box:hover h3 {
+    color: var(--accent-text);
 }
 
 @media (max-width: 1024px) {
@@ -1427,22 +1459,22 @@ a.logo {
 .course-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
-    margin: 0 0 16px;
+    gap: 6px 14px;
+    margin: 0 0 14px;
     padding: 0;
     list-style: none;
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     color: var(--ink-muted);
 }
 
 .course-meta li {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .course-meta i {
-    font-size: 0.85em;
+    font-size: 0.8em;
     color: var(--accent-text);
 }
 
@@ -1459,17 +1491,17 @@ a.logo {
 .course-author {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .course-author img {
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
     object-fit: cover;
     border: 2px solid transparent;
     border-radius: 50%;
@@ -1478,7 +1510,7 @@ a.logo {
 
 .course-author small {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.6rem;
     font-weight: 500;
     color: var(--ink-faint);
 }
