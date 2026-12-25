@@ -1,5 +1,5 @@
 /* =============================================
-   ADEEB TECHNOLOGY LAB - MAIN STYLESHEET
+   ADEEB TECHNOLOGY HUB - MAIN STYLESHEET
    Theme shared with the Adeeb Tech Lab video editing portfolio:
    navy + orange brand palette, Montserrat, dot-grid background.
    Dark is the default; <html data-theme="light"> switches to light.
@@ -3509,3 +3509,137 @@ a.logo {
         animation: none !important;
     }
 }
+
+/* ========== COURSES PAGE + HOME COURSES BANNER ========== */
+.home-courses-banner { padding-top: 40px; }
+.home-courses-banner-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
+    gap: 28px;
+    align-items: center;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+}
+.home-courses-banner-media { display: block; border-radius: var(--radius-lg); overflow: hidden; }
+.home-courses-banner-media img { width: 100%; height: auto; transition: transform .35s var(--ease); }
+.home-courses-banner-media:hover img,
+.home-courses-banner-media:focus-visible img { transform: scale(1.015); }
+.home-courses-banner-copy h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin-bottom: .7rem; }
+.home-courses-banner-copy p { color: var(--ink-muted); margin-bottom: 1.1rem; }
+.cp-hero { padding: calc(var(--header-h) + 48px) 0 44px; }
+.cp-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; align-items: center; }
+.cp-eyebrow { color: var(--accent-text); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; margin-bottom: .8rem; }
+.cp-hero h1 { font-size: clamp(2.3rem, 1.7rem + 2.6vw, 3.8rem); margin-bottom: 1rem; }
+.cp-hero h1 span { color: var(--accent-text); }
+.cp-lead { color: var(--ink-muted); font-size: 1.06rem; max-width: 38rem; margin-bottom: 1.2rem; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1.35rem; }
+.cp-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .8rem; border: 1px solid var(--chip-line); border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: .88rem; font-weight: 700; }
+.cp-chip i { color: var(--accent-text); }
+.cp-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cp-offer { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .55rem .95rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.cp-banner-img { width: 100%; height: auto; border-radius: var(--radius-xl); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.cp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+.cp-stat { text-align: center; padding: 22px 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius-card); }
+.cp-stat strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--accent-text); }
+.cp-stat span { color: var(--ink-muted); font-weight: 600; font-size: .92rem; }
+.cp-group-title { display: flex; align-items: center; gap: .7rem; margin: 38px 0 18px; font-size: 1.45rem; }
+.cp-group-title i { color: var(--accent-text); }
+.cp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cp-card { display: flex; flex-direction: column; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); position: relative; overflow: hidden; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.cp-card::before { content: ""; position: absolute; top: 0; left: 50%; width: 40px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); transform: translateX(-50%); transition: width .35s ease; }
+.cp-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
+.cp-card:hover::before { width: 100%; }
+.cp-card-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 1.35rem; border: 1px solid var(--chip-line); }
+.cp-card h3 { font-size: 1.12rem; margin-bottom: .55rem; }
+.cp-card p { color: var(--ink-muted); font-size: .95rem; margin-bottom: .8rem; }
+.cp-card .cp-for { font-size: .9rem; }
+.cp-card .cp-for strong { color: var(--ink); }
+.cp-topics { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1rem; }
+.cp-topics li { padding: .28rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-muted); font-size: .8rem; font-weight: 600; }
+.cp-card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cp-card-foot small { color: var(--ink-faint); font-weight: 600; }
+.cp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cp-panel { padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.cp-panel h3 { margin-bottom: .7rem; font-size: 1.3rem; }
+.cp-panel p, .cp-panel li { color: var(--ink-muted); }
+.cp-panel ul { display: grid; gap: .55rem; margin-top: 1rem; }
+.cp-panel li i { color: var(--accent-text); margin-right: .45rem; }
+.cp-campus-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.cp-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cp-poster-grid { display: grid; grid-template-columns: minmax(260px, 430px) 1fr; gap: 32px; align-items: center; }
+.cp-poster { display: block; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.cp-poster img { width: 100%; height: auto; }
+.cp-project-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.cp-enquiry { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+.cp-contact-list { display: grid; gap: 14px; margin-top: 1.1rem; }
+.cp-contact-list li { display: flex; gap: .75rem; color: var(--ink-muted); }
+.cp-contact-list i { color: var(--accent-text); margin-top: .25rem; }
+.cp-contact-list a:hover { color: var(--accent-text); }
+.cp-form-note { color: var(--ink-faint); font-size: .9rem; margin-top: .8rem; }
+@media (min-width: 1100px) and (max-width: 1399px) {
+    .nav-link { padding: 7px 6px; font-size: .78rem; }
+    .nav-link.active::after { left: 6px; right: 6px; }
+}
+@media (max-width: 1024px) {
+    .cp-grid, .cp-benefits { grid-template-columns: repeat(2, 1fr); }
+    .cp-hero-grid, .home-courses-banner-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .cp-stats { grid-template-columns: repeat(2, 1fr); }
+    .cp-two, .cp-poster-grid, .cp-enquiry { grid-template-columns: 1fr; }
+    .cp-hero { padding-top: calc(var(--header-h) + 30px); }
+}
+@media (max-width: 560px) {
+    .cp-grid, .cp-benefits { grid-template-columns: 1fr; }
+    .home-courses-banner-card { padding: 16px; }
+    .cp-hero-actions .btn { width: 100%; }
+}
+
+
+/* ========== INTERNSHIP PAGE + HOME BANNERS ========== */
+.ip-status { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .55rem .95rem; border-radius: 999px; background: #dc2626; color: #ffffff; font-weight: 800; font-size: .92rem; }
+.ip-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ip-step-num { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.25rem; font-weight: 800; }
+.ip-note { margin-top: 22px; }
+.ip-closed-note { display: flex; gap: .6rem; align-items: flex-start; padding: 14px 16px; margin-bottom: 18px; border: 1px solid rgba(220,38,38,.45); border-radius: var(--radius-card); background: rgba(220,38,38,.10); color: var(--ink); font-weight: 600; }
+.ip-closed-note i { color: #ef4444; margin-top: .2rem; }
+.home-banners { padding-top: 40px; }
+.home-banners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+.home-banner-card { display: flex; flex-direction: column; gap: 18px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow); }
+.home-banner-media { display: block; border-radius: var(--radius-lg); overflow: hidden; }
+.home-banner-media img { width: 100%; height: auto; transition: transform .35s var(--ease); }
+.home-banner-media:hover img, .home-banner-media:focus-visible img { transform: scale(1.015); }
+.home-banner-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.home-banner-copy h2 { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem); margin-bottom: .65rem; }
+.home-banner-copy p { color: var(--ink-muted); margin-bottom: 1.1rem; }
+.home-banner-copy .btn { margin-top: auto; }
+.home-banner-status { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .8rem; padding: .4rem .8rem; border-radius: 999px; background: #dc2626; color: #fff; font-size: .85rem; font-weight: 800; }
+@media (max-width: 1024px) {
+    .ip-steps { grid-template-columns: repeat(2, 1fr); }
+    .home-banners-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .ip-steps { grid-template-columns: 1fr; }
+    .home-banner-card { padding: 16px; }
+    .home-banner-copy .btn { width: 100%; }
+}
+
+
+/* ========== SERVICES PAGE + HOME PAGE SECTIONS ========== */
+.sp-posters { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+.sp-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.home-page-section { padding: 28px 0; }
+.home-page-section .home-banner-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr); gap: 28px; align-items: center; }
+.home-page-section.is-reverse .home-banner-media { order: 2; }
+.home-page-section.is-reverse .home-banner-copy { order: 1; }
+@media (max-width: 1100px) { .sp-steps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1024px) {
+    .home-page-section .home-banner-card { grid-template-columns: 1fr; }
+    .home-page-section.is-reverse .home-banner-media { order: 1; }
+    .home-page-section.is-reverse .home-banner-copy { order: 2; }
+}
+@media (max-width: 768px) { .sp-posters { grid-template-columns: 1fr; } .sp-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .sp-steps { grid-template-columns: 1fr; } }

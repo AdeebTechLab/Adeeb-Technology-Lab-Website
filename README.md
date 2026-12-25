@@ -1,4 +1,4 @@
-# Adeeb-Technology-Lab-Website
+# Adeeb-Technology-Hub-Website
 Officeal Website
 
 
@@ -112,7 +112,7 @@ editing portfolio), and every layout fix below is kept in the section it belongs
 
 **Testimonials**
 - Heading changed to "What Our Students Say".
-- "Computer Course" in the description changed to "Adeeb Technology Lab".
+- "Computer Course" in the description changed to "Adeeb Technology Hub".
 - Reviewers are labelled "Student".
 - Stock photos replaced with initials.
 - Tooba and Arham now show their real photos (from the old team photos, `assets/team/toba.jpg` and
@@ -165,3 +165,54 @@ editing portfolio), and every layout fix below is kept in the section it belongs
    links. They are edited in the team Google Sheet (tab gid=0). Only the card design was changed here.
 
 `assets/phone_app_secreenshort/mobileapp.png` (the splash screen) is no longer used, but it is kept in the folder.
+
+## Computer Courses page (added 2026-12-20)
+
+- New separate page: `courses.html` — Computer Courses for Bahawalpur & Islamabad, with course cards, campuses, benefits, student project help, the supplied poster, and a WhatsApp enquiry form (no backend; the form opens WhatsApp with the details filled in).
+- New banner graphic: `assets/banners/courses-banner.svg` (navy/orange, matching the site theme). It is shown as the hero graphic on `courses.html` and in a banner section on the home page (`index.html`), linking to `courses.html`.
+- Supplied poster copied to `assets/banners/courses-poster.jpg` and shown on `courses.html`.
+- `Courses` links were added to the main navigation and footer. The home hero "Computer courses" button now opens `courses.html`.
+- Fees and course durations are not listed on the page (they were not supplied); the page asks visitors to contact the institute for fees and timing. The 60% OFF first-course offer is from the supplied poster.
+
+### Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000/ and http://localhost:8000/courses.html
+```
+
+
+## Internship page (added 2026-12-20)
+
+- New separate page: `internship.html` — 3-month Internship Program (monthly fee Rs.100, Remote + On-site, Bahawalpur & Islamabad), 12 internship fields, benefits, requirements, terms, selection process, supplied poster, and a WhatsApp enquiry / next-batch interest form (no backend; the form opens WhatsApp with details filled in, resume PDF is sent separately on WhatsApp/email).
+- Status is shown accurately on the page and home banner: **Closed**, last date to apply was **31 October 2026**. The form is framed as enquiry / next-batch interest, not as a currently open application.
+- New banner graphic: `assets/banners/internship-banner.svg` (navy/orange, matching the Courses banner). It is shown as the hero graphic on `internship.html` and beside the Courses banner on the home page (`index.html`), linking to `internship.html`.
+- Supplied poster copied to `assets/banners/internship-poster.jpg` and shown on `internship.html`.
+- `Internship` links were added to the main navigation and footer (home, Courses, Internship, Privacy and Terms pages).
+
+### Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000/ , http://localhost:8000/courses.html
+# and http://localhost:8000/internship.html and http://localhost:8000/services.html
+```
+
+## Services page (added 2026-12-20)
+
+- New separate page: `services.html` — 15 services (Office IT Solutions, Graphic Design, Video Editing, Architectural Design, Social Media Management, Web Development, Digital Marketing, Cyber Security, E-Commerce, Computer Courses, IoT Projects, Freelancing, Software Projects, Internships, Job Placement), featured IoT & AI & Robotic Projects section with project examples, process/why-choose-us, both supplied posters, and a WhatsApp enquiry form (no backend).
+- The 20% OFF shown on the page/banner is from the supplied IoT/AI/Robotic projects poster and is presented in that context. No other prices/packages are listed.
+- New banner graphic: `assets/banners/services-banner.svg`. Supplied posters copied to `assets/banners/services-poster-1.jpg` and `assets/banners/services-poster-2.jpg` and shown on `services.html`.
+- Home page (`index.html`) now has three small separate sections — Courses, Internship and Services — each with its banner graphic, short description and button linking to `courses.html`, `internship.html` and `services.html` respectively.
+- `Services` links in navigation/footer now open `services.html` (previously they pointed to the home services showcase section, which is still on the home page).
+
+### Run locally
+
+```bash
+python -m http.server 8000
+# http://localhost:8000/ , /courses.html , /internship.html , /services.html
+```

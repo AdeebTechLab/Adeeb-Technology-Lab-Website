@@ -1,5 +1,5 @@
 /* =============================================
-   ADEEB TECHNOLOGY LAB - MAIN JAVASCRIPT
+   ADEEB TECHNOLOGY HUB - MAIN JAVASCRIPT
    Home Page: Theme Toggle, Animations, Interactivity
    ============================================= */
 
