@@ -2677,13 +2677,8 @@ a.logo {
     position: relative;
     z-index: 1;
     flex: none;
-<<<<<<< HEAD
     width: 200px;
     height: 200px;
-=======
-    width: 96px;
-    height: 96px;
->>>>>>> f2553df550cd1639eee14d088c26d303dd04b8f7
     padding: 4px;
     border-radius: 50%;
     background: var(--ring);
